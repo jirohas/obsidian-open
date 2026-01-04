@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<title>Open in Obsidian</title>
+<script>
+  const p = new URLSearchParams(location.search);
+  const vault = p.get("vault");
+  const file  = p.get("file");
+  const uri   = p.get("uri") || (vault && file
+    ? `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(file)}`
+    : null);
+  if (uri) location.href = uri;
+</script>
+<body>
+  <p><a id="a" href="#">Open in Obsidian</a></p>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const vault = p.get("vault"), file = p.get("file");
+    const uri = p.get("uri") || (vault && file
+      ? `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(file)}`
+      : null);
+    const a = document.getElementById("a");
+    if (uri) a.href = uri; else a.textContent = "Missing params";
+  </script>
+</body>
